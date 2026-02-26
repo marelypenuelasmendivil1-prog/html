@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sistema de Prestamos</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+h1, h2{
+    color: #333;
+}
+
+.contenedor{
+    width: 90%;
+    margin: auto;
+}
+
+.menu{
+    background-color: white;
+    padding: 15px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+button{
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    background-color: #214791;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #1a376f;
+}
+
+table{
+    border-collapse: collapse;
+}
+
+.seccion{
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+input, select, textarea{
+    padding: 5px;
+    width: 100%;
+}
+
+.footer{
+    background-color: #95a7c8;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    color: white;
+}
+
+</style>
+
+<script>
+function cambiar(seccion){
+
+document.getElementById("inicio").style.display="none";
+document.getElementById("solicitar").style.display="none";
+document.getElementById("prestamos").style.display="none";
+document.getElementById("solicitudes").style.display="none";
+document.getElementById("estudiantes").style.display="none";
+document.getElementById("carreras").style.display="none";
+document.getElementById("equipos").style.display="none";
+
+document.getElementById(seccion).style.display="block";
+
+}
+</script>
+
+</head>
+
+<body>
+
+<img src="ENncabezado.png" width="100%">
+
+<div class="menu">
+
+<button onclick="cambiar('inicio')">Inicio</button>
+<button onclick="cambiar('solicitar')">Solicitar Prestamo</button>
+<button onclick="cambiar('prestamos')">Prestamos Activos</button>
+<button onclick="cambiar('solicitudes')">Solicitudes</button>
+<button onclick="cambiar('estudiantes')">Estudiantes</button>
+<button onclick="cambiar('carreras')">Carreras</button>
+<button onclick="cambiar('equipos')">Equipos</button>
+
+</div>
+
+<div class="contenedor">
+
+<div id="inicio" class="seccion">
+<h1>Bienvenido</h1>
+<p>Sistema para administrar prestamos<br>
+Facultad de Ingenieria Mochis</p>
+</div>
+
+<div id="solicitar" class="seccion" style="display:none">
+<h2>Solicitud de Prestamo</h2>
+
+Nombre completo:<br>
+<input type="text"><br><br>
+
+Numero de cuenta:<br>
+<input type="text"><br><br>
+
+Carrera:<br>
+<select>
+<option>Ingenieria en Software</option>
+<option>Ingenieria Civil</option>
+<option>Ingenieria Industrial</option>
+<option>Ingenieria Geodesia</option>
+</select>
+<br><br>
+
+Tipo:<br>
+<input type="radio" name="tipo"> Alumno
+<input type="radio" name="tipo"> Profesor
+<br><br>
+
+Equipo solicitado:<br>
+<select>
+<option>Laptop</option>
+<option>Proyector</option>
+<option>Cable HDMI</option>
+<option>Bocina</option>
+</select>
+<br><br>
+
+Fecha y hora de prestamo:<br>
+<input type="datetime-local"><br><br>
+
+Fecha y hora de entrega:<br>
+<input type="datetime-local"><br><br>
+
+Motivo:<br>
+<textarea rows="4"></textarea>
+<br><br>
+
+<button>Enviar Solicitud</button>
+</div>
+
+<div id="prestamos" class="seccion" style="display:none">
+<h2>Prestamos Activos</h2>
+
+<table border="1" width="100%">
+<tr>
+<th>Nombre</th>
+<th>No. Cuenta</th>
+<th>Equipo</th>
+<th>Fecha Prestamo</th>
+<th>Fecha Entrega</th>
+<th>Entregado</th>
+</tr>
+
+<tr>
+<td>Angel</td>
+<td>20201234</td>
+<td>Laptop</td>
+<td>18/02/2026</td>
+<td>18/02/2026</td>
+<td>
+<select>
+<option>No</option>
+<option>Si</option>
+</select>
+</td>
+</tr>
+
+</table>
+</div>
+
+<div id="solicitudes" class="seccion" style="display:none">
+<h2>Solicitudes Pendientes</h2>
+
+<table border="1" width="100%">
+<tr>
+<th>Nombre</th>
+<th>No. Cuenta</th>
+<th>Carrera</th>
+<th>Equipo</th>
+<th>Estado</th>
+</tr>
+
+<tr>
+<td>Marely</td>
+<td>20205678</td>
+<td>Ingenieria Civil</td>
+<td>Proyector</td>
+<td>
+<select>
+<option>Pendiente</option>
+<option>Aprobado</option>
+<option>Rechazado</option>
+</select>
+</td>
+</tr>
+
+</table>
+</div>
+
+<div id="estudiantes" class="seccion" style="display:none">
+<h2>Modulo de Estudiantes</h2>
+
+Nombre completo:<br>
+<input type="text"><br><br>
+
+Numero de cuenta:<br>
+<input type="text"><br><br>
+
+Correo institucional:<br>
+<input type="email"><br><br>
+
+Carrera:<br>
+<select>
+<option>Ingenieria en Software</option>
+<option>Ingenieria Civil</option>
+<option>Ingenieria Industrial</option>
+<option>Ingenieria Geodesia</option>
+</select>
+<br><br>
+
+Semestre:<br>
+<input type="number"><br><br>
+
+<button>Guardar Estudiante</button>
+</div>
+
+<div id="carreras" class="seccion" style="display:none">
+<h2>Modulo de Carreras</h2>
+
+Nombre de la carrera:<br>
+<input type="text"><br><br>
+
+Clave de carrera:<br>
+<input type="text"><br><br>
+
+Cantidad maxima de prestamos permitidos:<br>
+<input type="number"><br><br>
+
+Descripcion:<br>
+<textarea rows="3"></textarea>
+<br><br>
+
+<button>Guardar Carrera</button>
+</div>
+
+<div id="equipos" class="seccion" style="display:none">
+<h2>Modulo de Equipos</h2>
+
+Nombre del equipo:<br>
+<input type="text"><br><br>
+
+Codigo de inventario:<br>
+<input type="text"><br><br>
+
+Cantidad disponible:<br>
+<input type="number"><br><br>
+
+Estado:<br>
+<select>
+<option>Disponible</option>
+<option>En mantenimiento</option>
+<option>No disponible</option>
+</select>
+<br><br>
+
+<button>Guardar Equipo</button>
+</div>
+
+</div>
+
+<div class="footer">
+Facultad de Ingenieria Mochis - 2026
+</div>
+
+</body>
+</html>
